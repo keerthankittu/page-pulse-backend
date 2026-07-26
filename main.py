@@ -30,8 +30,13 @@ async def audit_url(request: AuditRequest):
     start_time = time.time()
     
     try:
-        # Use httpx for async HTTP requests with a strict 10-second timeout
-        async with httpx.AsyncClient(timeout=10.0, follow_redirects=True) as client:
+        # Disguise the scraper as a standard Chrome browser
+        headers = {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+        }
+        
+        # Use httpx for async HTTP requests with headers and a strict timeout
+        async with httpx.AsyncClient(timeout=10.0, follow_redirects=True, headers=headers) as client:
             response = await client.get(target_url)
             
         # Raise an exception for bad status codes (4xx, 5xx)
